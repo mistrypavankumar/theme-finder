@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en" data-concept="d">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Concept D — Deep Header — AG Grid Colors</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ["system-ui", "-apple-system", "'Segoe UI'", "sans-serif"] },
+          colors: {
+            primary: { DEFAULT: "#6950E8", light: "#A996F8", lighter: "#E4DCFD", dark: "#3828A7" },
+            success: { DEFAULT: "#18B356", lighter: "#CBFAD5" },
+            warning: { DEFAULT: "#E8961A" },
+            error:   { DEFAULT: "#E83B2E", lighter: "#FFE5E2" },
+            info:    { DEFAULT: "#2B87CC" },
+            page:    "#11120D",
+            body:    "#1D1E18",
+            header:  "#161712",
+            ink:     { primary: "#FFFFFF", secondary: "#8D9EAD", disabled: "#5F7384" },
+          },
+          boxShadow: {
+            z1: "0 1px 2px 0 rgba(0,0,0,0.5)",
+            z4: "0 4px 8px -2px rgba(0,0,0,0.5)",
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(141,158,173,0.24); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(141,158,173,0.40); }
+    button, [role="button"], a { cursor: pointer; }
+    :focus-visible { outline: 2px solid #6950E8; outline-offset: 2px; }
+    :root { --row-hover: rgba(105,80,232,0.08); --primary: #18B356; --primary-12: rgba(24,179,86,0.12); --primary-10: rgba(24,179,86,0.10); }
+    .row-hover:hover { background: var(--row-hover); }
+    .use-primary { color: var(--primary) !important; }
+    .use-primary-bg { background-color: var(--primary) !important; }
+    .use-primary-border { border-color: var(--primary) !important; }
+    .use-primary-bg-10 { background-color: var(--primary-10) !important; }
+    .use-primary-bubble { background: var(--primary-12) !important; color: var(--primary) !important; }
+  </style>
+</head>
+<body class="bg-page text-ink-primary font-sans text-sm antialiased">
+
+  <!-- Concept badge -->
+  <div class="fixed top-3 right-3 z-50 px-3 py-1 rounded-full text-[11px] font-bold bg-warning text-white shadow-z4 tracking-wide">
+    Concept D &middot; Deep Header
+  </div>
+
+  <div class="max-w-[1200px] mx-auto px-6 py-8">
+    <!-- Page Header -->
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg flex items-center justify-center use-primary-bubble">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" /></svg>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight">Transfer Orders</h1>
+          <span class="text-xs text-ink-disabled">1,588 records</span>
+        </div>
+      </div>
+      <button class="px-4 py-2 rounded-lg text-[13px] font-semibold text-white transition-all duration-200 hover:opacity-90 use-primary-bg">
+        + New Transfer Order
+      </button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex gap-6 mb-4 border-b border-white/10 px-1">
+      <button class="pb-2.5 text-[13px] font-semibold border-b-2 use-primary use-primary-border">All Orders <span class="ml-1.5 px-1.5 py-0.5 rounded text-[11px] use-primary-bg-10">1588</span></button>
+      <button class="pb-2.5 text-[13px] text-ink-secondary border-b-2 border-transparent hover:text-ink-primary transition-all duration-200">Draft <span class="ml-1.5 px-1.5 py-0.5 rounded text-[11px] bg-white/5">1</span></button>
+      <button class="pb-2.5 text-[13px] text-ink-secondary border-b-2 border-transparent hover:text-ink-primary transition-all duration-200">In Progress <span class="ml-1.5 px-1.5 py-0.5 rounded text-[11px] bg-white/5">8</span></button>
+      <button class="pb-2.5 text-[13px] text-ink-secondary border-b-2 border-transparent hover:text-ink-primary transition-all duration-200">Completed <span class="ml-1.5 px-1.5 py-0.5 rounded text-[11px] bg-white/5">1,567</span></button>
+    </div>
+
+    <!-- Table -->
+    <div class="rounded-[14px] overflow-hidden border border-white/[0.07]">
+      <!-- Header: (#161712) -->
+      <div id="table-header" class="grid grid-cols-[120px_180px_160px_140px_120px_140px_150px_150px] bg-header border-b border-white/[0.07]">
+        <div class="px-4 py-3 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">Name</div>
+        <div class="px-4 py-3 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">Transaction Date</div>
+        <div class="px-4 py-3 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">Reference Name</div>
+        <div class="px-4 py-3 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">Memo</div>
+        <div class="px-4 py-3 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">Total Qty</div>
+        <div class="px-4 py-3 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">Total Amount</div>
+        <div class="px-4 py-3 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">Order Status</div>
+        <div class="px-4 py-3 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">Confirm Status</div>
+      </div>
+
+      <!-- Body: (#1D1E18) -->
+      <div id="table-body" class="bg-body">
+        <div class="grid grid-cols-[120px_180px_160px_140px_120px_140px_150px_150px] border-t border-white/[0.07] row-hover transition-all duration-200">
+          <div class="px-4 py-3.5 text-[13px] font-medium">TO1606</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-secondary">Mar 31, 2026, 12:00 AM</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-disabled">—</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-disabled">—</div>
+          <div class="px-4 py-3.5 text-[13px] font-medium">2</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-disabled">—</div>
+          <div class="px-4 py-3.5"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold use-primary use-primary-bg-10">Completed</span></div>
+          <div class="px-4 py-3.5"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold use-primary use-primary-bg-10">Confirmed</span></div>
+        </div>
+        <div class="grid grid-cols-[120px_180px_160px_140px_120px_140px_150px_150px] border-t border-white/[0.07] row-hover transition-all duration-200">
+          <div class="px-4 py-3.5 text-[13px] font-medium">TO1607</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-secondary">Mar 31, 2026, 12:00 AM</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-disabled">—</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-disabled">—</div>
+          <div class="px-4 py-3.5 text-[13px] font-medium">20</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-disabled">—</div>
+          <div class="px-4 py-3.5"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold use-primary use-primary-bg-10">Completed</span></div>
+          <div class="px-4 py-3.5"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold use-primary use-primary-bg-10">Confirmed</span></div>
+        </div>
+        <div class="grid grid-cols-[120px_180px_160px_140px_120px_140px_150px_150px] border-t border-white/[0.07] row-hover transition-all duration-200">
+          <div class="px-4 py-3.5 text-[13px] font-medium">TO1605</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-secondary">Mar 30, 2026, 12:00 AM</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-disabled">—</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-disabled">—</div>
+          <div class="px-4 py-3.5 text-[13px] font-medium">1</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-disabled">—</div>
+          <div class="px-4 py-3.5"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold use-primary use-primary-bg-10">Completed</span></div>
+          <div class="px-4 py-3.5"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold use-primary use-primary-bg-10">Confirmed</span></div>
+        </div>
+        <div class="grid grid-cols-[120px_180px_160px_140px_120px_140px_150px_150px] border-t border-white/[0.07] row-hover transition-all duration-200">
+          <div class="px-4 py-3.5 text-[13px] font-medium">TO1603</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-secondary">Mar 30, 2026, 12:00 AM</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-disabled">—</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-disabled">—</div>
+          <div class="px-4 py-3.5 text-[13px] font-medium">4</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-disabled">—</div>
+          <div class="px-4 py-3.5"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold use-primary use-primary-bg-10">Completed</span></div>
+          <div class="px-4 py-3.5"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold use-primary use-primary-bg-10">Confirmed</span></div>
+        </div>
+        <div class="grid grid-cols-[120px_180px_160px_140px_120px_140px_150px_150px] border-t border-white/[0.07] row-hover transition-all duration-200">
+          <div class="px-4 py-3.5 text-[13px] font-medium">TO1604</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-secondary">Mar 29, 2026, 07:00 PM</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-disabled">—</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-disabled">—</div>
+          <div class="px-4 py-3.5 text-[13px] font-medium">1</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-disabled">—</div>
+          <div class="px-4 py-3.5"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold use-primary use-primary-bg-10">Completed</span></div>
+          <div class="px-4 py-3.5"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold use-primary use-primary-bg-10">Confirmed</span></div>
+        </div>
+        <div class="grid grid-cols-[120px_180px_160px_140px_120px_140px_150px_150px] border-t border-white/[0.07] row-hover transition-all duration-200">
+          <div class="px-4 py-3.5 text-[13px] font-medium">TO1600</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-secondary">Mar 27, 2026, 12:00 AM</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-disabled">—</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-disabled">—</div>
+          <div class="px-4 py-3.5 text-[13px] font-medium">58</div>
+          <div class="px-4 py-3.5 text-[13px] text-ink-disabled">—</div>
+          <div class="px-4 py-3.5"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold use-primary use-primary-bg-10">Completed</span></div>
+          <div class="px-4 py-3.5"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold use-primary use-primary-bg-10">Confirmed</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Color Map -->
+    <div id="color-map-card" class="mt-8 p-5 rounded-lg border border-white/10 bg-body">
+      <p class="text-[11px] font-bold uppercase tracking-widest text-ink-secondary mb-4">Color Map — click to change</p>
+      <div class="grid grid-cols-5 gap-4">
+
+        <!-- Primary color -->
+        <label class="flex items-center gap-3 cursor-pointer group">
+          <div class="relative w-8 h-8 rounded-lg overflow-hidden border border-white/10 group-hover:border-white/30 transition-all duration-200">
+            <input type="color" id="color-primary" value="#18B356"
+              class="absolute inset-0 w-full h-full cursor-pointer opacity-0" />
+            <div id="swatch-primary" class="w-full h-full" style="background:#18B356"></div>
+          </div>
+          <div>
+            <span class="text-xs font-semibold text-ink-primary block">Primary</span>
+            <code id="hex-primary" class="text-[11px] text-ink-disabled">#18B356</code>
+          </div>
+        </label>
+
+        <!-- Page color -->
+        <label class="flex items-center gap-3 cursor-pointer group">
+          <div class="relative w-8 h-8 rounded-lg overflow-hidden border border-white/10 group-hover:border-white/30 transition-all duration-200">
+            <input type="color" id="color-page" value="#11120D"
+              class="absolute inset-0 w-full h-full cursor-pointer opacity-0" />
+            <div id="swatch-page" class="w-full h-full" style="background:#11120D"></div>
+          </div>
+          <div>
+            <span class="text-xs font-semibold text-ink-primary block">Page Background</span>
+            <code id="hex-page" class="text-[11px] text-ink-disabled">#11120D</code>
+          </div>
+        </label>
+
+        <!-- Body color -->
+        <label class="flex items-center gap-3 cursor-pointer group">
+          <div class="relative w-8 h-8 rounded-lg overflow-hidden border border-white/10 group-hover:border-white/30 transition-all duration-200">
+            <input type="color" id="color-body" value="#1D1E18"
+              class="absolute inset-0 w-full h-full cursor-pointer opacity-0" />
+            <div id="swatch-body" class="w-full h-full" style="background:#1D1E18"></div>
+          </div>
+          <div>
+            <span class="text-xs font-semibold text-ink-primary block">Table Body</span>
+            <code id="hex-body" class="text-[11px] text-ink-disabled">#1D1E18</code>
+          </div>
+        </label>
+
+        <!-- Header color -->
+        <label class="flex items-center gap-3 cursor-pointer group">
+          <div class="relative w-8 h-8 rounded-lg overflow-hidden border border-white/10 group-hover:border-white/30 transition-all duration-200">
+            <input type="color" id="color-header" value="#161712"
+              class="absolute inset-0 w-full h-full cursor-pointer opacity-0" />
+            <div id="swatch-header" class="w-full h-full" style="background:#161712"></div>
+          </div>
+          <div>
+            <span class="text-xs font-semibold text-ink-primary block">Table Header</span>
+            <code id="hex-header" class="text-[11px] text-ink-disabled">#161712</code>
+          </div>
+        </label>
+
+        <!-- Row hover color -->
+        <label class="flex items-center gap-3 cursor-pointer group">
+          <div class="relative w-8 h-8 rounded-lg overflow-hidden border border-white/10 group-hover:border-white/30 transition-all duration-200">
+            <input type="color" id="color-hover" value="#6950E8"
+              class="absolute inset-0 w-full h-full cursor-pointer opacity-0" />
+            <div id="swatch-hover" class="w-full h-full" style="background:#6950E8"></div>
+          </div>
+          <div>
+            <span class="text-xs font-semibold text-ink-primary block">Row Hover</span>
+            <div class="flex items-center gap-1.5">
+              <code id="hex-hover" class="text-[11px] text-ink-disabled">#6950E8</code>
+              <span class="text-[10px] text-ink-disabled">@</span>
+              <input type="range" id="hover-opacity" min="2" max="20" value="8"
+                class="w-16 h-1 accent-primary cursor-pointer" />
+              <code id="hex-hover-opacity" class="text-[11px] text-ink-disabled">8%</code>
+            </div>
+          </div>
+        </label>
+
+      </div>
+
+      <!-- JSON output -->
+      <div class="mt-4 pt-3 border-t border-white/[0.07]">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-ink-secondary">Export Config</span>
+          <div class="flex items-center gap-2">
+            <button onclick="randomDarkPalette()" class="text-[11px] font-semibold text-ink-secondary px-3 py-1.5 rounded-lg border border-white/10 transition-all duration-200 hover:text-primary hover:border-primary/40 hover:bg-primary/[0.06] cursor-pointer">
+              Randomize
+            </button>
+            <button onclick="copyJson()" id="copy-btn" class="text-[11px] font-semibold text-ink-secondary px-3 py-1.5 rounded-lg border border-white/10 transition-all duration-200 hover:text-ink-primary hover:border-white/20 hover:bg-white/[0.04] cursor-pointer">
+              Copy JSON
+            </button>
+            <button onclick="resetColors()" class="text-[11px] font-semibold text-ink-secondary px-3 py-1.5 rounded-lg border border-white/10 transition-all duration-200 hover:text-ink-primary hover:border-white/20 hover:bg-white/[0.04] cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+        <pre id="json-output" class="text-[11px] leading-relaxed font-mono p-3 rounded-lg border border-white/[0.07] overflow-x-auto" style="background: rgba(0,0,0,0.2); color: #8D9EAD"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaults = { primary: '#18B356', page: '#11120D', body: '#1D1E18', header: '#161712', hover: '#6950E8', hoverOpacity: 8 };
+
+    const els = {
+      page:   { input: document.getElementById('color-page'),   swatch: document.getElementById('swatch-page'),   hex: document.getElementById('hex-page') },
+      body:   { input: document.getElementById('color-body'),   swatch: document.getElementById('swatch-body'),   hex: document.getElementById('hex-body') },
+      header: { input: document.getElementById('color-header'), swatch: document.getElementById('swatch-header'), hex: document.getElementById('hex-header') },
+    };
+
+    const primaryInput  = document.getElementById('color-primary');
+    const primarySwatch = document.getElementById('swatch-primary');
+    const primaryHex    = document.getElementById('hex-primary');
+    const hoverInput    = document.getElementById('color-hover');
+    const hoverSwatch  = document.getElementById('swatch-hover');
+    const hoverHex     = document.getElementById('hex-hover');
+    const hoverSlider  = document.getElementById('hover-opacity');
+    const hoverOpLabel = document.getElementById('hex-hover-opacity');
+    const tableHeader  = document.getElementById('table-header');
+    const tableBody    = document.getElementById('table-body');
+
+    // --- Color utilities ---
+    function hexToRgb(hex) {
+      const r = parseInt(hex.slice(1,3), 16);
+      const g = parseInt(hex.slice(3,5), 16);
+      const b = parseInt(hex.slice(5,7), 16);
+      return { r, g, b };
+    }
+
+    function rgbToHex(r, g, b) {
+      const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+      return '#' + [r, g, b].map(v => clamp(v).toString(16).padStart(2, '0')).join('');
+    }
+
+    function shiftColor(hex, amount) {
+      const { r, g, b } = hexToRgb(hex);
+      return rgbToHex(r + amount, g + amount, b + amount);
+    }
+
+    // --- Derive body, header, and hover from page color ---
+    function deriveFromPage(pageColor) {
+      const bodyColor   = shiftColor(pageColor, 12);
+      const headerColor = shiftColor(pageColor, 5);
+      const hoverColor  = shiftColor(pageColor, 40);
+
+      // Update body
+      els.body.input.value = bodyColor;
+      els.body.swatch.style.background = bodyColor;
+      els.body.hex.textContent = bodyColor.toUpperCase();
+      tableBody.style.backgroundColor = bodyColor;
+
+      // Update header
+      els.header.input.value = headerColor;
+      els.header.swatch.style.background = headerColor;
+      els.header.hex.textContent = headerColor.toUpperCase();
+      tableHeader.style.backgroundColor = headerColor;
+
+      // Update hover
+      hoverInput.value = hoverColor;
+      updateHoverColor();
+
+      // Also update the color map card background
+      const colorMapCard = document.getElementById('color-map-card');
+      if (colorMapCard) colorMapCard.style.backgroundColor = bodyColor;
+    }
+
+    // --- RGB to HSL ---
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+        else if (max === g) h = ((b - r) / d + 2) / 6;
+        else h = ((r - g) / d + 4) / 6;
+      }
+      return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+    }
+
+    // --- Primary color + derive dark theme from its hue ---
+    function updatePrimaryColor(color) {
+      const { r, g, b } = hexToRgb(color);
+      primarySwatch.style.background = color;
+      primaryHex.textContent = color.toUpperCase();
+      document.documentElement.style.setProperty('--primary', color);
+      document.documentElement.style.setProperty('--primary-12', `rgba(${r},${g},${b},0.12)`);
+      document.documentElement.style.setProperty('--primary-10', `rgba(${r},${g},${b},0.10)`);
+    }
+
+    function deriveDarkThemeFromPrimary(color) {
+      const { r, g, b } = hexToRgb(color);
+      const { h, s: primarySat } = rgbToHsl(r, g, b);
+
+      // Surface saturation scales with primary — vivid primary = slightly more tinted surfaces
+      // Clamped to 10-20% so surfaces stay dark and neutral on both Mac and Windows
+      const surfaceSat = Math.max(10, Math.min(20, Math.round(primarySat * 0.25)));
+
+      // Dark surfaces tinted with primary hue, very low saturation + lightness
+      const pageColor   = hslToHex(h, surfaceSat, 8);
+      const bodyColor   = hslToHex(h, surfaceSat - 2, 11);
+      const headerColor = hslToHex(h, surfaceSat - 1, 9.5);
+      const hoverColor  = hslToHex(h, surfaceSat + 2, 18);
+
+      // Apply page
+      els.page.input.value = pageColor;
+      applyColor('page', pageColor);
+      document.documentElement.style.backgroundColor = pageColor;
+
+      // Apply body
+      els.body.input.value = bodyColor;
+      els.body.swatch.style.background = bodyColor;
+      els.body.hex.textContent = bodyColor.toUpperCase();
+      tableBody.style.backgroundColor = bodyColor;
+
+      // Apply header
+      els.header.input.value = headerColor;
+      els.header.swatch.style.background = headerColor;
+      els.header.hex.textContent = headerColor.toUpperCase();
+      tableHeader.style.backgroundColor = headerColor;
+
+      // Apply hover
+      hoverInput.value = hoverColor;
+      updateHoverColor();
+
+      // Color map card
+      const colorMapCard = document.getElementById('color-map-card');
+      if (colorMapCard) colorMapCard.style.backgroundColor = bodyColor;
+    }
+
+    primaryInput.addEventListener('input', (e) => {
+      updatePrimaryColor(e.target.value);
+      deriveDarkThemeFromPrimary(e.target.value);
+      updateJson();
+    });
+
+    // --- Hover ---
+    function updateHoverColor() {
+      const color = hoverInput.value;
+      const opacity = parseInt(hoverSlider.value);
+      const { r, g, b } = hexToRgb(color);
+      hoverSwatch.style.background = color;
+      hoverHex.textContent = color.toUpperCase();
+      hoverOpLabel.textContent = opacity + '%';
+      document.documentElement.style.setProperty('--row-hover', `rgba(${r},${g},${b},${opacity / 100})`);
+    }
+
+    // --- Apply single color ---
+    function applyColor(key, color) {
+      els[key].swatch.style.background = color;
+      els[key].hex.textContent = color.toUpperCase();
+
+      if (key === 'page') {
+        document.body.style.backgroundColor = color;
+        document.documentElement.style.backgroundColor = color;
+      }
+      if (key === 'body')   tableBody.style.backgroundColor = color;
+      if (key === 'header') tableHeader.style.backgroundColor = color;
+    }
+
+    // --- Event listeners ---
+    // Page: auto-derives body + header
+    els.page.input.addEventListener('input', (e) => {
+      const color = e.target.value;
+      applyColor('page', color);
+      deriveFromPage(color);
+      updateJson();
+    });
+
+    // Body & Header: independent manual override
+    els.body.input.addEventListener('input', (e) => { applyColor('body', e.target.value); updateJson(); });
+    els.header.input.addEventListener('input', (e) => { applyColor('header', e.target.value); updateJson(); });
+
+    hoverInput.addEventListener('input', () => { updateHoverColor(); updateJson(); });
+    hoverSlider.addEventListener('input', () => { updateHoverColor(); updateJson(); });
+
+    // --- JSON output ---
+    const jsonOutput = document.getElementById('json-output');
+    const copyBtn    = document.getElementById('copy-btn');
+
+    function updateJson() {
+      const { r, g, b } = hexToRgb(hoverInput.value);
+      const op = parseInt(hoverSlider.value);
+      const config = {
+        primary:   primaryInput.value.toUpperCase(),
+        page:      els.page.input.value.toUpperCase(),
+        body:      els.body.input.value.toUpperCase(),
+        header:    els.header.input.value.toUpperCase(),
+        rowHover:  `rgba(${r}, ${g}, ${b}, ${(op / 100).toFixed(2)})`,
+      };
+      jsonOutput.textContent = JSON.stringify(config, null, 2);
+    }
+
+    function copyJson() {
+      navigator.clipboard.writeText(jsonOutput.textContent).then(() => {
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy JSON'; }, 1500);
+      });
+    }
+
+    // Initial render
+    updateJson();
+
+    // --- Random dark palette ---
+    // Generates dark-theme-safe colors: low lightness, subtle hue tint
+    const darkHuePresets = [
+      { h: 210, s: 25 },  // cool blue-grey
+      { h: 220, s: 20 },  // slate blue
+      { h: 200, s: 18 },  // steel
+      { h: 230, s: 22 },  // indigo grey
+      { h: 195, s: 15 },  // neutral teal
+      { h: 240, s: 18 },  // deep violet grey
+      { h: 180, s: 12 },  // cyan grey
+      { h: 260, s: 16 },  // purple grey
+      { h: 215, s: 30 },  // navy
+      { h: 170, s: 14 },  // sage dark
+      { h: 0,   s: 0  },  // pure neutral
+      { h: 250, s: 20 },  // lavender dark
+    ];
+
+    // sRGB-safe HSL to Hex — clamps all channels to 0-255
+    function hslToHex(h, s, l) {
+      h = ((h % 360) + 360) % 360;
+      s = Math.max(0, Math.min(100, s)) / 100;
+      l = Math.max(0, Math.min(100, l)) / 100;
+      const a = s * Math.min(l, 1 - l);
+      const f = (n) => {
+        const k = (n + h / 30) % 12;
+        const val = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+        return Math.max(0, Math.min(255, Math.round(255 * val))).toString(16).padStart(2, '0');
+      };
+      return `#${f(0)}${f(8)}${f(4)}`;
+    }
+
+    function randomDarkPalette() {
+      // Generate a random vibrant primary
+      const primaryHue = Math.floor(Math.random() * 360);
+      // sRGB-safe: saturation 55-75%, lightness 38-50% — looks consistent on Mac + Windows
+      const primaryColor = hslToHex(primaryHue, 55 + Math.random() * 20, 38 + Math.random() * 12);
+
+      // Apply primary + derive entire dark theme from it
+      primaryInput.value = primaryColor;
+      updatePrimaryColor(primaryColor);
+      deriveDarkThemeFromPrimary(primaryColor);
+
+      updateJson();
+    }
+
+    // --- Reset ---
+    function resetColors() {
+      Object.keys(els).forEach(key => {
+        els[key].input.value = defaults[key];
+        applyColor(key, defaults[key]);
+      });
+      primaryInput.value = defaults.primary;
+      updatePrimaryColor(defaults.primary);
+      hoverInput.value = defaults.hover;
+      hoverSlider.value = defaults.hoverOpacity;
+      updateHoverColor();
+      updateJson();
+    }
+  </script>
+</body>
+</html>
